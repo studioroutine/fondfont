@@ -1,0 +1,9 @@
+.DS_Store
+.netlify/
+node_modules/
+# généré par _projet/tools/publier.sh
+dist/
+# anciennes sauvegardes et sorties : elles sont dans le zip de sauvegarde, pas dans git
+Claude outputs/
+_projet/_archives/
+_projet/sauvegarde-intro-2026-11-02/

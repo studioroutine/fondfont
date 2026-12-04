@@ -1,0 +1,70 @@
+FondFont — © 2026 Margaux Minodier, Studio Routine (studioroutinestudio.com)
+
+FRANÇAIS
+========
+
+FONDFONT EST GRATUIT
+Sans compte, sans abonnement. Les dons (Ko-fi) sont libres et facultatifs : ils ne donnent aucun droit ni service en plus.
+FondFont reste identique pour tout le monde.
+
+LE CODE EST LIBRE
+Le code de FondFont (HTML, CSS, JavaScript, Python, serveur de jumelage) est un logiciel libre : vous pouvez l'utiliser,
+l'étudier, le modifier et le redistribuer, y compris pour le vendre, selon les termes de la licence GNU General Public
+License version 3 ou, à votre choix, toute version ultérieure. Le texte complet est dans le fichier COPYING.
+Si vous redistribuez FondFont, modifié ou non, vous devez garder cette licence, la mention de l'auteure et fournir le code
+source lisible.
+
+CE QUI RESTE RÉSERVÉ
+Le nom « FondFont », le titre dessiné « FONDFONT », l'identité visuelle (aspect de l'interface, titres, illustrations)
+et les textes de présentation restent la propriété du Studio Routine. Une version modifiée ne peut pas porter le nom
+FondFont ni se faire passer pour l'original.
+
+LES POLICES QUE VOUS DESSINEZ
+Les polices que vous créez avec FondFont vous appartiennent. Vous pouvez les utiliser, y compris commercialement.
+Elles restent utilisables même si FondFont change ou disparaît.
+
+À SAVOIR
+- FondFont fonctionne hors ligne dans les navigateurs récents. Les navigateurs évoluent : nous ne pouvons pas garantir un
+  fonctionnement identique à vie. Des mises à jour sont proposées dans la mesure du possible.
+- Le jumelage avec un téléphone utilise un service en ligne externe : nous ne pouvons pas garantir qu'il restera disponible
+  ni qu'il fonctionnera sur tous les réseaux (écoles, entreprises, pare-feu). Le dessin sur l'ordinateur marche sans lui.
+- Ces conditions ne limitent pas les droits que la loi vous reconnaît.
+
+ÉLÉMENTS TIERS (gardent leur propre licence, voir fonts/ et js/vendor/)
+EB Garamond et PX Garamond (© Tristan Dannenberg, d'après EB Garamond de Georg Duffner) : SIL Open Font License 1.1.
+PeerJS, qrcode-generator, fontTools : MIT. NumPy : BSD. OpenCV : Apache 2.0. potracer : GPL.
+
+
+ENGLISH
+=======
+
+FONDFONT IS FREE
+No account, no subscription. Donations (Ko-fi) are optional and of any amount: they grant no extra rights or services.
+FondFont stays the same for everyone.
+
+THE CODE IS FREE SOFTWARE
+FondFont's code (HTML, CSS, JavaScript, Python, pairing server) is free software: you may use it, study it, modify it and
+redistribute it, including to sell it, under the terms of the GNU General Public License version 3 or, at your option, any
+later version. The full text is in the COPYING file.
+If you redistribute FondFont, modified or not, you must keep this licence and the author's notice, and provide the readable
+source code.
+
+WHAT REMAINS RESERVED
+The name "FondFont", the drawn "FONDFONT" title, the visual identity (look of the interface, titles, illustrations) and the
+presentation texts remain the property of Studio Routine. A modified version may not carry the FondFont name or pass itself
+off as the original.
+
+THE FONTS YOU DRAW
+The fonts you create with FondFont belong to you. You may use them, including commercially. They keep working even if
+FondFont changes or disappears.
+
+GOOD TO KNOW
+- FondFont works offline in recent browsers. Browsers keep changing: we cannot guarantee identical behaviour for life.
+  Updates are offered where possible.
+- Phone pairing relies on an external online service: we cannot guarantee it will stay available or work on every network
+  (schools, companies, firewalls). Drawing on the computer works without it.
+- These terms do not limit the rights the law gives you.
+
+THIRD-PARTY ITEMS (keep their own licences, see fonts/ and js/vendor/)
+EB Garamond and PX Garamond (© Tristan Dannenberg, after EB Garamond by Georg Duffner): SIL Open Font License 1.1.
+PeerJS, qrcode-generator, fontTools: MIT. NumPy: BSD. OpenCV: Apache 2.0. potracer: GPL.

@@ -1,0 +1,7 @@
+PeerJS — licence MIT
+Copyright (c) 2013 Michelle Bu and Eric Zhang (http://peerjs.com) et les contributeurs de PeerJS.
+https://github.com/peers/peerjs
+
+Permission est accordée, gratuitement, à toute personne obtenant une copie de ce logiciel et des fichiers de documentation associés, d'utiliser le logiciel sans restriction, y compris sans limitation les droits d'utiliser, copier, modifier, fusionner, publier, distribuer, concéder en sous-licence et/ou vendre des copies du logiciel, sous réserve des conditions suivantes : la mention de copyright ci-dessus et cette mention de permission doivent figurer dans toutes les copies ou parties substantielles du logiciel.
+LE LOGICIEL EST FOURNI « TEL QUEL », SANS GARANTIE D'AUCUNE SORTE.
+(Texte officiel anglais : https://opensource.org/license/mit)

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<!-- © 2026 Margaux Minodier — Studio Routine. Code libre sous licence GNU GPL v3 ou plus récente (voir COPYING). Le nom FondFont, son titre et son identité visuelle sont réservés. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FondFont — dessinez votre propre police</title>
+<meta name="description" content="FondFont : un atelier gratuit pour dessiner ses lettres à la main et fabriquer sa propre police (.otf, .ttf) à installer. Tout se passe dans votre navigateur.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FondFont">
+<meta property="og:title" content="FondFont — dessinez votre propre police">
+<meta property="og:description" content="Un atelier gratuit : dessinez vos lettres, repartez avec une vraie police à installer. Un projet Studio Routine.">
+<meta property="og:url" content="https://fondfont.studioroutinestudio.com/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="author" content="Margaux Minodier, Studio Routine">
+<meta name="copyright" content="© 2026 Margaux Minodier — Studio Routine — GNU GPL v3+ (code) ; nom et identité visuelle réservés">
+<meta name="robots" content="noai, noimageai">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/config.js"></script>
+<script src="js/vendor/peerjs.min.js"></script>
+<script src="js/pair.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+</head>
+<body>
+<div class="app">
+<div class="frame"><div class="inner">
+
+  <!-- Barre du haut -->
+  <header class="top">
+    <span class="brand" role="img" aria-label="FondFont"><svg aria-hidden="true" width="83" height="43" viewBox="0 0 83 43"><text x="0" y="20" textLength="83" lengthAdjust="spacing">FOND</text><text x="0" y="43" textLength="83" lengthAdjust="spacing">FONT</text></svg></span>
+    <div class="prog">
+      <div class="bar" role="img" id="barwrap"><i id="barfill"></i></div>
+      <span><span id="progn">0 / 0</span> <span class="it" data-i18n="progl"></span></span>
+    </div>
+    <div class="tools">
+      <button class="btn sq s" id="sndbtn" aria-pressed="false" aria-label="Sons"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16 9v6"/><path class="w" d="M19 6v12"/></svg></button>
+      <div class="seg" role="group" aria-label="Langue">
+        <button class="btn s" id="langFr" style="min-width:48px;padding:0 10px">FR</button>
+        <button class="btn s" id="langEn" style="min-width:48px;padding:0 10px">EN</button>
+      </div>
+      <button class="btn s" id="helpbtn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><rect x="3" y="3" width="18" height="18"/><path d="M9 9.5h3.5a2 2 0 0 1 0 4H12V15"/><path d="M12 18v.01"/></svg><span data-i18n="help"></span></button>
+      <button class="btn s pri" id="openPreview"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M10 10h4v4h-4z"/></svg><span data-i18n="preview"></span></button>
+    </div>
+  </header>
+  <div class="rule" aria-hidden="true"></div>
+
+  <div class="cols">
+
+    <!-- Étape 1 : la casse -->
+    <section class="col casse">
+      <div class="ph"><h2 class="sc" data-i18n="s1"></h2></div>
+      <aside class="well">
+        <div class="filters">
+          <button class="btn s g" id="fAll" aria-pressed="true"></button>
+          <button class="btn s g" id="fTodo" aria-pressed="false"></button>
+        </div>
+        <div class="list" id="list" role="region" tabindex="0"></div>
+      </aside>
+    </section>
+
+    <!-- Étape 2 : le dessin -->
+    <section class="col mid">
+      <div class="mid-in">
+        <div class="ph"><h2 class="sc" data-i18n="s2"></h2></div>
+        <div class="work">
+          <div class="grp vrow2">
+            <span class="curchar" id="curchar" role="status" aria-live="polite"></span>
+            <span class="it" data-i18n="var"></span>
+            <div class="vts" id="vtabs"></div>
+          </div>
+          <button class="btn pri nav" id="prevchar" data-i18n-aria="prev" data-i18n-title="prev"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><path d="m15 18-6-6 6-6"/></svg><span data-i18n="prevl"></span></button>
+          <div class="plate"><canvas id="cv" role="img" data-i18n-aria="zone"></canvas></div>
+          <button class="btn pri nav" id="nextchar" data-i18n-aria="next" data-i18n-title="next"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><path d="m9 18 6-6-6-6"/></svg><span data-i18n="next"></span></button>
+          <div class="grp tools2">
+            <button class="btn" id="undo" data-i18n-aria="undo" data-i18n-title="undo"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span data-i18n="undol"></span></button>
+            <button class="btn" id="clear" data-i18n-aria="clear" data-i18n-title="clear"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12h12l1-12"/><path d="M9 7V4h6v3"/></svg><span data-i18n="clearl"></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Étape 3 : réglages et police -->
+    <section class="col side">
+      <div class="ph"><h2 class="sc" data-i18n="s3"></h2></div>
+      <aside class="card">
+
+        <section class="sec" id="sec-trace">
+          <h2 class="sc" data-i18n="t_trace"></h2>
+          <label class="fld"><span class="lab"><span data-i18n="smooth"></span><span class="it" id="smv"></span></span><input class="rng" type="range" id="smooth" min="0" max="12" step="1"></label>
+          <div class="fld"><span class="lab"><span data-i18n="tex"></span></span><div class="seg" id="texseg" style="flex-wrap:wrap"></div></div>
+          <div class="fld" id="texffld"><span class="lab"><span data-i18n="texf"></span></span><div class="seg" id="texfseg" style="flex-wrap:wrap"></div></div>
+          <label class="row snaprow"><span data-i18n="snap"></span><input class="chk" type="checkbox" id="snapchk"></label>
+          <div class="hair" aria-hidden="true" style="flex:none"></div>
+          <label class="row ghostrow" data-i18n-title="ghosth"><span data-i18n="ghostl"></span><input class="chk" type="checkbox" id="ghostchk"></label>
+          <label class="row" hidden><span data-i18n="thick"></span><input class="sw" type="checkbox" id="thick"></label>
+          <label class="row" hidden><span data-i18n="raw"></span><input class="sw" type="checkbox" id="rawv"></label>
+        </section>
+        <div class="hair" aria-hidden="true" style="flex:none"></div>
+
+        <section class="sec" id="sec-phone">
+          <h2 class="sc" data-i18n="t_phone"></h2>
+          <p class="it" data-i18n="phonedesc"></p>
+          <div class="status" id="padstatus"><i></i><span id="padstate"></span></div>
+          <button class="btn" id="padbtn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><rect x="7" y="2" width="10" height="20"/><path d="M11 18h2"/></svg><span data-i18n="connect"></span></button>
+          <div class="padbox" id="padbox" hidden>
+            <p class="it" id="padmsg"></p>
+            <div class="padqr" id="padqr" hidden>
+              <div class="qrbox" id="padqrimg"></div>
+              <div style="flex:1;min-width:150px;display:flex;flex-direction:column;gap:8px">
+                <p data-i18n="p1"></p><p class="it" data-i18n="p2"></p>
+                <div class="padlink"><input class="field" id="padlink" readonly style="font-size:16px;min-height:40px" data-i18n-aria="p2"><button class="btn sq" id="padcopy" data-i18n-aria="cpl"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><rect x="9" y="9" width="11" height="11"/><path d="M5 15V5h10"/></svg></button></div>
+              </div>
+            </div>
+            <button class="btn" id="padstop"><span data-i18n="stop"></span></button>
+          </div>
+        </section>
+        <div class="hair" aria-hidden="true" style="flex:none"></div>
+
+        <section class="sec" id="sec-font">
+          <h2 class="sc" data-i18n="t_font"></h2>
+          <label class="fld"><span data-i18n="fname"></span><input class="field" id="fname" type="text" maxlength="40" autocomplete="off"></label>
+          <p class="note" id="fnamehint"></p>
+
+          <h3 class="sc" style="margin:6px 0 0;font-size:20px" data-i18n="t_space"></h3>
+          <label class="fld"><span class="lab"><span data-i18n="trk"></span><span class="it" id="trkv"></span></span><input class="rng" type="range" id="trk" min="-40" max="80" step="1"></label>
+          <label class="fld"><span class="lab"><span data-i18n="wsp"></span><span class="it" id="wspv"></span></span><input class="rng" type="range" id="wsp" min="-100" max="100" step="1"></label>
+          <label class="fld"><span data-i18n="spwordl"></span><input class="field" id="spword" type="text" maxlength="16" autocomplete="off" spellcheck="false"></label>
+          <div class="sample" id="spsample" aria-hidden="true"></div>
+          <button class="btn s" id="spreset"><span data-i18n="spreset"></span></button>
+
+          <h3 class="sc" style="margin:6px 0 0;font-size:20px" data-i18n="t_weights"></h3>
+          <label class="fld" hidden><span class="lab"><span data-i18n="weight"></span><span class="it"><span id="wv"></span> %</span></span><input class="rng" type="range" id="weight" min="6" max="22" step="1"></label>
+          <div id="wlist" style="display:flex;flex-direction:column;gap:6px"></div>
+
+          <button class="btn pri" id="exportBtn" style="margin-top:6px"></button>
+          <p class="note" data-i18n="expnote"></p>
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">
+            <button class="btn s g" id="saveBtn" title="Enregistrer le projet (.json)"><span data-i18n="save"></span></button>
+            <button class="btn s g" id="impBtn" title="Ouvrir un projet (.json)"><span data-i18n="imp"></span></button>
+            <button class="btn s g" id="copyBtn" hidden><span data-i18n="copy"></span></button>
+            <input type="file" id="impFile" accept=".json,application/json" hidden>
+          </div>
+          <button class="btn s" id="rstBtn" hidden><span data-i18n="rst"></span></button>
+          <button class="btn s" id="zeroBtn"><span data-i18n="zero"></span></button>
+          <button class="btn s" id="histBtn"><span data-i18n="hist"></span></button>
+          <div id="histList" hidden style="display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin-top:6px"></div>
+          <p class="note" id="status" role="status"></p>
+        </section>
+
+      </aside>
+    </section>
+
+  </div>
+  <footer class="credit"><a id="donlink" class="btn s" href="#" target="_blank" rel="noopener" hidden><span data-i18n="don"></span></a><a href="https://studioroutinestudio.com" target="_blank" rel="noopener"><span data-i18n="credit"></span></a><a href="https://instagram.com/studioroutinestudio" target="_blank" rel="noopener"><span data-i18n="insta"></span></a><a id="offlinelink" href="fondfont-hors-ligne.zip" download><span data-i18n="offline"></span></a></footer>
+  <nav class="steps" id="steps" aria-label="Étapes">
+    <button type="button" class="btn" data-step="1"><span data-i18n="st1"></span></button>
+    <button type="button" class="btn" data-step="2"><span data-i18n="st2"></span></button>
+    <button type="button" class="btn" data-step="3"><span data-i18n="st3"></span></button>
+  </nav>
+</div></div>
+</div>
+
+<!-- Fenêtre : aperçu du texte -->
+<div class="ov" id="dlgPreview" hidden>
+  <div class="win" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+    <div class="wt"><h2 class="sc" id="ptitle" data-i18n="ptitle"></h2><button data-close aria-label="Fermer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="wtool">
+      <label><span data-i18n="plabel"></span><input class="field" id="ptext" type="text" style="font-size:20px;min-height:38px"></label>
+      <div style="display:flex;align-items:center;gap:10px"><span data-i18n="pweight"></span><div class="seg" id="pseg"></div></div>
+      <label><span data-i18n="psize"></span><input class="rng" id="psize" type="range" min="10" max="100" value="60"></label>
+      <label><span data-i18n="pspace"></span><input class="rng" id="pspace" type="range" min="-40" max="80" step="1"></label>
+    </div>
+    <div class="wbody" id="pbody"></div>
+    <div class="wstat"><div id="pst1" style="flex:2"></div><div id="pst2"></div><div id="pst3"></div></div>
+  </div>
+</div>
+
+<!-- Fenêtre : aide -->
+<div class="ov" id="dlgHelp" hidden>
+  <div class="win" role="dialog" aria-modal="true" aria-labelledby="htitle" style="height:min(680px,100%)">
+    <div class="wt"><h2 class="sc" id="htitle" data-i18n="htitle"></h2><button data-close aria-label="Fermer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="help"><select class="field topicsel" id="topicSel"></select><nav class="topics" id="topics"></nav><div class="hcontent" id="hcontent" tabindex="0"></div></div>
+    <div class="wstat"><div id="hst"></div><button class="btn s" id="introAgain"><span data-i18n="intro_again"></span></button></div>
+  </div>
+</div>
+
+<!-- Fenêtre : exporter la police -->
+<div class="ov" id="dlgExport" hidden>
+  <div class="win small" role="dialog" aria-modal="true" aria-labelledby="etitle">
+    <div class="wt"><h2 class="sc" id="etitle" data-i18n="etitle"></h2><button data-close aria-label="Fermer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="dlg-body">
+      <p class="it" data-i18n="e_intro"></p>
+      <p><b data-i18n="e_weights"></b> : <span id="eweights"></span></p>
+      <p class="it" data-i18n="e_caps"></p>
+      <div class="eprog" id="eprog" hidden role="status" aria-live="polite"><div class="ebar"><i id="ebar"></i></div><span id="etxt"></span></div>
+      <p class="enote" id="enote" hidden></p>
+    </div>
+    <div class="dlg-act"><button class="btn" id="edl"><span data-i18n="e_dl"></span></button><button class="btn pri" id="efont"><span id="efl" data-i18n="e_font"></span></button></div>
+  </div>
+</div>
+
+<!-- Écran d'introduction puis tutoriel (première visite) -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introt" hidden>
+  <div class="intro-s1" id="introS1">
+    <h1 class="logoxl" id="introt" aria-label="FondFont">
+      <svg class="cut" width="100%" height="100%" aria-hidden="true" focusable="false">
+        <defs><mask id="introMask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+          <rect width="100%" height="100%" fill="#fff"/>
+          <svg x="50%" y="50%" overflow="visible"><g class="cut-g"><path fill="#000" transform="translate(-794 -690)" d="M1 1h1586v173h-1586z M174 174h345v345h-345z M550 174h660v172h-660z M1241 174h346v172h-346z M550 346h346v173h-346z M174 519h1240v173h-1240z M174 692h345v172h-345z M550 692h488v172h-488z M1069 692h345v172h-345z M174 864h345v346h-345z M550 864h346v346h-346z M1 1210h1068v168h-1068z"/></g></svg>
+        </mask></defs>
+        <rect class="cut-bg" width="100%" height="100%" mask="url(#introMask)"/>
+      </svg>
+    </h1>
+    <form class="gate" id="gate" autocomplete="off" hidden>
+      <label class="sr" for="gatePw" data-i18n="gate_l">Mot de passe</label>
+      <span class="gate-f"><input id="gatePw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-ph="gate_l" placeholder="Mot de passe"><button type="button" class="gate-eye" id="gateEye" aria-pressed="false" data-i18n-aria="gate_eye" aria-label="Afficher le mot de passe"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button></span>
+      <button type="submit" data-i18n="gate_go">Entrer</button>
+      <p class="gate-err" id="gateErr" role="alert" hidden data-i18n="gate_err">Mot de passe incorrect</p>
+    </form>
+  </div>
+</div>
+
+<!-- Visite guidée : un voile qui laisse voir une partie du site à la fois -->
+<div class="tour" id="tour" hidden>
+  <div class="tour-hole" id="tourHole"></div>
+  <div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourT"></div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/tex.js"></script>
+<script src="js/phone.js"></script>
+<script src="js/fontbuild.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

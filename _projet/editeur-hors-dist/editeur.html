@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- © 2026 Margaux Minodier — Studio Routine. Code libre sous licence GNU GPL v3 ou plus récente (voir COPYING). Le nom FondFont, son titre et son identité visuelle sont réservés. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FondFont — Éditeur</title>
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="author" content="Margaux Minodier, Studio Routine">
+<meta name="robots" content="noai, noimageai">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/editeur.css">
+</head>
+<body class="edpage">
+<div class="ed">
+  <header class="edtop">
+    <a class="btn s" id="back" href="index.html?intro=0"><span data-k="back"></span></a>
+    <h1 class="sc" data-k="title"></h1>
+    <div class="seg" role="group" aria-label="Langue">
+      <button class="btn s" id="langFr" style="min-width:48px;padding:0 10px">FR</button>
+      <button class="btn s" id="langEn" style="min-width:48px;padding:0 10px">EN</button>
+    </div>
+  </header>
+  <main class="edmain">
+    <section class="edstage" id="stage">
+      <canvas id="cv" width="1080" height="1920" role="img" data-k-aria="canvas"></canvas>
+      <div class="edmsg" id="load" hidden><p id="loadt" role="status"></p><div class="bar"><i id="pbar"></i></div></div>
+      <div class="edmsg" id="empty" hidden>
+        <p data-k="empty"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+          <a class="btn pri" href="index.html?intro=0"><span data-k="back"></span></a>
+          <button class="btn" id="impBtn"><span data-k="imp"></span></button>
+        </div>
+        <input type="file" id="impFile" accept=".json,application/json" hidden>
+      </div>
+    </section>
+    <aside class="edpanel" id="panel" aria-label="Réglages">
+      <section class="sec">
+        <h2 class="sc" data-k="h_format"></h2>
+        <div class="seg" id="fmtSeg" role="group"></div>
+        <p class="note" id="fmtNote"></p>
+      </section>
+      <div class="hair" aria-hidden="true"></div>
+      <section class="sec">
+        <h2 class="sc" data-k="h_text"></h2>
+        <label class="fld"><span class="lab"><span data-k="text"></span></span><textarea class="field" id="txt" rows="3" maxlength="400" spellcheck="false" style="padding:8px 10px;resize:vertical;line-height:1.2"></textarea></label>
+        <div class="fld"><span class="lab"><span data-k="weight"></span></span><div class="seg" id="wkSeg" role="group" style="flex-wrap:wrap"></div></div>
+        <label class="fld"><span class="lab"><span data-k="size"></span><span class="it" id="sizeV"></span></span><input class="rng" type="range" id="size" min="40" max="420" step="2"></label>
+        <label class="fld"><span class="lab"><span data-k="lh"></span><span class="it" id="lhV"></span></span><input class="rng" type="range" id="lh" min="70" max="200" step="5"></label>
+        <label class="fld"><span class="lab"><span data-k="ls"></span><span class="it" id="lsV"></span></span><input class="rng" type="range" id="ls" min="-10" max="40" step="1"></label>
+        <div class="fld"><span class="lab"><span data-k="align"></span></span><div class="seg" id="alSeg" role="group"></div></div>
+        <div class="fld"><span class="lab"><span data-k="pos"></span></span><div class="seg" id="posSeg" role="group"></div></div>
+      </section>
+      <div class="hair" aria-hidden="true"></div>
+      <section class="sec">
+        <h2 class="sc" data-k="h_colors"></h2>
+        <div class="fld"><span class="lab"><span data-k="fg"></span></span><div class="swrow" id="fgRow"></div></div>
+        <div class="fld"><span class="lab"><span data-k="bg"></span></span><div class="swrow" id="bgRow"></div></div>
+      </section>
+      <div class="hair" aria-hidden="true"></div>
+      <section class="sec">
+        <button class="btn pri" id="dl"><span data-k="dl"></span></button>
+        <button class="btn" id="share" hidden><span data-k="share"></span></button>
+        <p class="note" data-k="tip"></p>
+        <p class="note" id="stat" role="status"></p>
+      </section>
+    </aside>
+  </main>
+  <footer class="credit"><a href="https://studioroutinestudio.com" target="_blank" rel="noopener"><span data-k="credit"></span></a></footer>
+</div>
+<script src="js/fontbuild.js"></script>
+<script src="js/editeur.js"></script>
+</body>
+</html>
