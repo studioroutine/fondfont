@@ -11,7 +11,7 @@ await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeo
 ok(await cnt()===86,'localStorage vidé : dessins retrouvés dans la copie miroir ('+await cnt()+')');
 ok((await p.textContent('#status')).includes('retrouvés'),'message affiché');
 // vidage volontaire : la sauvegarde existe mais sans dessin -> rien ne doit revenir
-await p.evaluate(()=>localStorage.setItem('typoperso-v1','{"schema":1,"data":{}}'));await p.reload();await p.waitForTimeout(1200);
+await p.evaluate(()=>localStorage.setItem('fondfont-v1','{"schema":1,"data":{}}'));await p.reload();await p.waitForTimeout(1200);
 ok(await cnt()===0,'sauvegarde volontairement vide : rien ne ressuscite ('+await cnt()+')');
 ok(errs.length===0,'aucune erreur JavaScript '+errs);
 console.log('échecs:',f);await b.close()})()
