@@ -12,7 +12,7 @@ await p.click('#histBtn');await p.waitForTimeout(500);
 let n=await p.$$eval('#histList button',e=>e.length);ok(n===1,'une version gardée après le premier enregistrement ('+n+')');
 const txt=await p.textContent('#histList');ok(/86 caractères/.test(txt),'libellé : '+txt.trim());
 // vider les dessins puis revenir à la version
-await p.evaluate(()=>{localStorage.setItem('typoperso-v1','{"schema":1,"data":{}}')});await p.reload();await p.waitForTimeout(600);
+await p.evaluate(()=>{localStorage.setItem('fondfont-v1','{"schema":1,"data":{}}')});await p.reload();await p.waitForTimeout(600);
 let t=await p.evaluate(()=>document.getElementById('progn').textContent);
 await p.click('#histBtn');await p.waitForTimeout(400);
 await p.click('#histList button');await p.waitForTimeout(1500);

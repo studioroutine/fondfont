@@ -569,7 +569,10 @@ $('efont').onclick=function(){
 /* ---------- enregistrement local ---------- */
 function setStatus(t){$('status').textContent=t}
 function scheduleSave(){clearTimeout(saveT);saveT=setTimeout(saveAll,600)}
-var KEY='typoperso-v1',lockSave=false,rescued=false;
+var KEY='fondfont-v1',OLDKEY='typoperso-v1',lockSave=false,rescued=false;
+/* reprise des dessins enregistrés sous l'ancien nom du projet (« typoperso-v1 ») : copiés vers la nouvelle clé, l'ancienne n'est jamais effacée */
+function migrateKey(){try{if(localStorage.getItem(KEY)===null){var old=localStorage.getItem(OLDKEY);if(old!==null)localStorage.setItem(KEY,old)}}catch(e){}}
+migrateKey();
 var IDS={};ALL.forEach(function(x){IDS[x[0]]=1});
 function num(v,a,b,d){v=+v;return isFinite(v)?Math.max(a,Math.min(b,Math.round(v))):d}
 function cleanStroke(s){

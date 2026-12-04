@@ -25,7 +25,7 @@ Site statique (HTML, CSS, JS sans framework ni outil de build) pour dessiner sa 
 - Options partagées ordinateur ↔ téléphone : épaisseur finale (`thick`) et tracé brut (`raw`) (message `opt`).
 
 ## Données
-- Enregistrement local : `localStorage['typoperso-v1']` = `{settings, font, data}`. **Ne pas changer cette clé** : c'est un reste de l'ancien nom du projet (« Ma typo »), mais tous les dessins déjà enregistrés par les visiteurs y sont ; la renommer les ferait disparaître sans migration.
+- Enregistrement local : `localStorage['fondfont-v1']` = `{settings, font, data}`. Elle s'appelait `typoperso-v1` (ancien nom du projet) : `migrateKey()` copie automatiquement l'ancienne vers la nouvelle au démarrage et **ne supprime jamais l'ancienne**. Ne plus renommer la clé sans migration : les dessins des visiteurs y sont.
 - Coordonnées de dessin : canvas logique 560×640, ligne de base y=460, hauteur de capitale 320 (haut à y=140), hauteur des minuscules y=300 (50 % de la capitale, `XH` dans app.js et phone.js), accents y=70, queues y=550. Les minuscules (a–z, accentuées, œ æ) ne sont pas remises à l'échelle : elles gardent la taille dessinée ; non dessinées, elles reprennent la capitale.
 - **Minuscules remises dans le site (04/12/2026)**, avec le guide (lettre en transparence, case « Guides ») étiré par tranches pour les minuscules. L'ancienne copie (bouton Guides à 3 états serif/sans/off) est rangée dans `_projet/_archives/ancienne-version-minuscules-2026-11-18/`.
 - Projet exporté : `format: 'fondfont-projet/1'` (le script accepte aussi l'ancien préfixe `ma-typo-projet`).

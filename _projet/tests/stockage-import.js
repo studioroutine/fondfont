@@ -1,6 +1,6 @@
 const BASE=process.env.URL||'http://localhost:8765';const TMP=require('os').tmpdir()+'/fondfont-tests';require('fs').mkdirSync(TMP,{recursive:true});
 const { chromium } = require('playwright'); const fs=require('fs');
-const KEY='typoperso-v1';
+const KEY='fondfont-v1';
 (async()=>{
   const b=await chromium.launch(); let fails=0;
   const ok=(c,m)=>{console.log((c?'OK   ':'ECHEC ')+m); if(!c)fails++};
