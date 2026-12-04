@@ -1,6 +1,6 @@
 # FondFont — contexte du projet
 
-Rangement : le site est à la racine (index.html, css, js, fonts) ; tout le reste (tools, tests, licences, archives, worker en pause) est dans _projet/.
+Rangement : le site est à la racine (index.html, css, js, fonts) ; tout le reste (tools, tests, licences, archives, worker en pause, notes) est dans _projet/. Le dossier du projet s'appelle `fondfont` (ancien nom : `ma-typo`).
 
 Site statique (HTML, CSS, JS sans framework ni outil de build) pour dessiner sa propre police : on dessine chaque caractère (3 variantes), on règle nom, espacements et graisses, puis un script Python fabrique les `.otf` / `.ttf`. Interface en français et en anglais. Déployé sur Netlify (glisser le dossier).
 
@@ -25,9 +25,9 @@ Site statique (HTML, CSS, JS sans framework ni outil de build) pour dessiner sa 
 - Options partagées ordinateur ↔ téléphone : épaisseur finale (`thick`) et tracé brut (`raw`) (message `opt`).
 
 ## Données
-- Enregistrement local : `localStorage['typoperso-v1']` = `{settings, font, data}`. **Ne pas changer cette clé** (les dessins existants de l'utilisatrice y sont).
+- Enregistrement local : `localStorage['typoperso-v1']` = `{settings, font, data}`. **Ne pas changer cette clé** : c'est un reste de l'ancien nom du projet (« Ma typo »), mais tous les dessins déjà enregistrés par les visiteurs y sont ; la renommer les ferait disparaître sans migration.
 - Coordonnées de dessin : canvas logique 560×640, ligne de base y=460, hauteur de capitale 320 (haut à y=140), hauteur des minuscules y=300 (50 % de la capitale, `XH` dans app.js et phone.js), accents y=70, queues y=550. Les minuscules (a–z, accentuées, œ æ) ne sont pas remises à l'échelle : elles gardent la taille dessinée ; non dessinées, elles reprennent la capitale.
-- **Minuscules remises dans le site (04/12/2026)**, avec le guide (lettre en transparence, case « Guides ») étiré par tranches pour les minuscules. L'ancienne copie `../ma-typo-minuscules/` (bouton Guides à 3 états serif/sans/off) est obsolète.
+- **Minuscules remises dans le site (04/12/2026)**, avec le guide (lettre en transparence, case « Guides ») étiré par tranches pour les minuscules. L'ancienne copie (bouton Guides à 3 états serif/sans/off) est rangée dans `_projet/_archives/ancienne-version-minuscules-2026-11-18/`.
 - Projet exporté : `format: 'fondfont-projet/1'` (le script accepte aussi l'ancien préfixe `ma-typo-projet`).
 
 ## État
