@@ -34,7 +34,7 @@ function pct(w){return Math.max(2,Math.round(settings.weight*w.mult))}
 
 /* ---------- état ---------- */
 var data={};
-var settings={smooth:3,weight:15,thick:true,raw:false,tex:0,texf:0,lang:/^fr/i.test(navigator.language||'fr')?'fr':'en',sound:false,snap:true,ghost:false};
+var settings={smooth:3,weight:15,thick:true,raw:false,tex:0,texf:0,lang:'en',sound:false,snap:true,ghost:false};
 var snapY=null;   /* repère aimanté en ce moment (ou null) */
 var font={name:'Ma police',tracking:0,wordSpace:0,on:{xl:false,l:true,r:true,b:true,k:false}};
 var cur={id:'A',vi:0},drawing=null,penDown=false,lastPt=null,saveT=null;
@@ -44,7 +44,7 @@ function G(id){if(!data[id])data[id]={v:[{s:[]},{s:[]},{s:[]}]};return data[id]}
 function filled(id){var g=data[id];if(!g)return 0;return g.v.filter(function(v){return v.s.length}).length}
 function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
 function L(k,vars){
-  var s=(I18N[settings.lang]||I18N.fr)[k];if(s===undefined)s=I18N.fr[k];if(s===undefined)return k;
+  var s=(I18N[settings.lang]||I18N.en)[k];if(s===undefined)s=I18N.fr[k];if(s===undefined)return k;
   if(vars)for(var v in vars)s=s.split('{'+v+'}').join(vars[v]);
   return s;
 }
@@ -602,7 +602,7 @@ function cleanData(d,stat){
 function cleanLocal(o,stat){
   if(!o||typeof o!=='object'||Array.isArray(o)){stat.bad=1;return null}
   var st=o.settings&&typeof o.settings==='object'?o.settings:{},ft=o.font&&typeof o.font==='object'?o.font:{};
-  var s={smooth:num(st.smooth,0,12,3),weight:num(st.weight,6,22,15),tex:num(st.tex,0,3,0),texf:num(st.texf,0,2,0),thick:true,raw:false,lang:st.lang==='en'?'en':'fr',sound:!!st.sound,snap:st.snap!==false,ghost:!!st.ghost};
+  var s={smooth:num(st.smooth,0,12,3),weight:num(st.weight,6,22,15),tex:num(st.tex,0,3,0),texf:num(st.texf,0,2,0),thick:true,raw:false,lang:st.lang==='fr'?'fr':'en',sound:!!st.sound,snap:st.snap!==false,ghost:!!st.ghost};
   var on={xl:false,l:true,r:true,b:true,k:false};
   if(ft.on&&typeof ft.on==='object')Object.keys(on).forEach(function(k){if(k in ft.on)on[k]=!!ft.on[k]});
   var f={name:typeof ft.name==='string'?ft.name.slice(0,40):'Ma police',tracking:num(ft.tracking,-40,80,0),wordSpace:num(ft.wordSpace,-100,100,0),on:on};
@@ -970,7 +970,7 @@ window.__typo={get state(){return{data:data,settings:settings,font:font,cur:cur}
   function desc(id){var k='tour_'+id+'_d'+(touch()?'_touch':'_desk'),v=L(k);return v===k?L('tour_'+id+'_d'):v}
   function html(){
     var l=list(),n=l.length;
-    if(i<0)return '<h2 id="tourT">'+L('welcome_t')+'</h2><p>'+L('welcome_1')+'</p><p>'+L('welcome_2')+'</p><p>'+L('welcome_3')+'</p>'
+    if(i<0)return '<h2 id="tourT">'+L('welcome_t')+'</h2><p>'+L('welcome_1')+'</p><p>'+L('welcome_2')+'</p><p>'+L('welcome_3')+'</p>'+'<p>'+L('welcome_4')+'</p><p>'+L('welcome_5')+'</p>'
       +'<div class="tour-lang" role="group" aria-label="Langue / Language"><button class="btn s" data-act="lang-fr" aria-pressed="'+(settings.lang==='fr')+'">FR</button><button class="btn s" data-act="lang-en" aria-pressed="'+(settings.lang==='en')+'">EN</button></div>'
       +'<div class="tour-act"><button class="btn s" data-act="skip">'+L('welcome_skip')+'</button><span class="sp"></span><button class="btn pri" data-act="next">'+L('welcome_go')+'</button></div>';
     if(i>=n)return '<h2 id="tourT">'+L('tour_fin_1')+'</h2><p>'+L('tour_fin_2')+' <a href="mailto:margaux@studioroutinestudio.com">margaux@studioroutinestudio.com</a></p><p class="it">'+L('tour_fin_3')+'</p>'

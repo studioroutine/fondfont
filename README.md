@@ -16,7 +16,7 @@ FondFont is a small workshop for turning your handwriting into a real font. You 
 - **Guides**: a faint model letter behind your drawing, with markers for cap height, lowercase height, baseline, accents and descenders.
 - **5 weights** and **10 brush styles** (smooth, airbrush, chalk, charcoal…), kerning-style spacing controls.
 - **Phone as a graphics tablet**: pair your phone with your computer (same Wi-Fi) through PeerJS.
-- **Offline**: everything runs in the browser, no account, no server-side processing. An [offline version (.zip)](https://fondfont.studioroutinestudio.com/fondfont-hors-ligne.zip) is available.
+- **Offline**: everything runs in the browser, no account, no server-side processing. An [offline version (.zip)](https://fondfont.studioroutinestudio.com/fondfont-offline.zip) is available.
 - Interface in **French and English**.
 
 ### Run it locally
@@ -34,7 +34,7 @@ Or simply open `index.html` in a recent browser (phone pairing needs the online 
 
 ```bash
 npm install --no-save terser   # once
-sh _projet/tools/publier.sh    # creates dist/ (minified) and dist/fondfont-hors-ligne.zip
+sh _projet/tools/publier.sh    # creates dist/ (minified) and dist/fondfont-offline.zip
 ```
 
 `_projet/tools/mettre-en-ligne.sh` also deploys `dist/` to Netlify; you will need to link it to **your own** Netlify site first.
@@ -78,7 +78,7 @@ FondFont est un petit atelier pour transformer votre écriture en vraie police. 
 - **Guides** : une lettre modèle en transparence derrière le dessin, avec des repères pour la hauteur des capitales, des minuscules, la ligne de base, les accents et les queues.
 - **5 graisses** et **10 pinceaux** (net, aérographe, craie, fusain…), réglages d'espacement.
 - **Le téléphone comme tablette graphique** : jumelage ordinateur ↔ téléphone (même Wi-Fi) via PeerJS.
-- **Hors ligne** : tout se passe dans le navigateur, sans compte. Une [version hors ligne (.zip)](https://fondfont.studioroutinestudio.com/fondfont-hors-ligne.zip) est disponible.
+- **Hors ligne** : tout se passe dans le navigateur, sans compte. Une [version hors ligne (.zip)](https://fondfont.studioroutinestudio.com/fondfont-offline.zip) est disponible.
 - Interface en **français et en anglais**.
 
 ### Lancer en local
@@ -96,7 +96,7 @@ Ou ouvrez simplement `index.html` dans un navigateur récent (le jumelage télé
 
 ```bash
 npm install --no-save terser   # une seule fois
-sh _projet/tools/publier.sh    # crée dist/ (compressé) et dist/fondfont-hors-ligne.zip
+sh _projet/tools/publier.sh    # crée dist/ (compressé) et dist/fondfont-offline.zip
 ```
 
 `_projet/tools/mettre-en-ligne.sh` envoie aussi `dist/` sur Netlify ; il faut d'abord le relier à **votre propre** site Netlify.

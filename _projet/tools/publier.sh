@@ -18,9 +18,9 @@ for n in ('style',):
     open('dist/css/%s.css'%n,'w').write(head+'\n'+b)
 PY
 # Version hors ligne : le site complet dans un .zip à télécharger (lien dans le pied de page)
-H=$(mktemp -d)/fondfont-hors-ligne && mkdir -p "$H" || exit 1
+H=$(mktemp -d)/fondfont-offline && mkdir -p "$H" || exit 1
 cp -R dist/. "$H"/ && rm -f "$H/404.html" "$H/robots.txt" "$H/_headers"
 sed "s|^window.FONDFONT_PAD_BASE = '';|window.FONDFONT_PAD_BASE = 'https://fondfont.studioroutinestudio.com/';|" js/config.js > "$H/js/config.js"
-cp _projet/tools/LISEZ-MOI-hors-ligne.txt "$H/LISEZ-MOI.txt"
-(cd "$(dirname "$H")" && zip -qr "$OLDPWD/dist/fondfont-hors-ligne.zip" fondfont-hors-ligne) || exit 1
+cp _projet/tools/README-offline.txt "$H/LISEZ-MOI.txt"
+(cd "$(dirname "$H")" && zip -qr "$OLDPWD/dist/fondfont-offline.zip" fondfont-offline) || exit 1
 echo "dist/ est prêt : mets en ligne CE dossier (et pas le dossier de travail)."
