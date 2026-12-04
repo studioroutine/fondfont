@@ -6,6 +6,10 @@
 
 [English](#english) · [Français](#français)
 
+<p align="center"><img src="_projet/captures/draw.png" alt="FondFont: drawing a letter with the guides · dessiner une lettre avec les guides" width="820"></p>
+<p align="center"><img src="_projet/captures/preview.png" alt="Live text preview of your own font · aperçu en direct de votre police" width="400"> <img src="_projet/captures/welcome.png" alt="Welcome screen · écran de bienvenue" width="400"></p>
+
+
 ---
 
 ## English
