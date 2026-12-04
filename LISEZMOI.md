@@ -15,7 +15,7 @@ js/vendor/            PeerJS et qrcode-generator (liaison téléphone ↔ ordina
 js/fontbuild.js              fabrique les polices (.otf/.ttf) dans le navigateur (bouton « Télécharger les polices »)
 _projet/tools/build_font.py   version Python équivalente, facultative (usage avancé)
 _projet/tools/requirements.txt
-_projet/_archives/    anciennes sauvegardes et serveur Cloudflare (en pause)
+_projet/_archives/    anciennes sauvegardes et serveur Cloudflare (en pause ; hors du dépôt git)
 _projet/tests/        tests automatiques (voir _projet/tests/LISEZMOI.md)
 _projet/LICENSE.txt  licence : code libre (GNU GPL v3+), nom et identité visuelle réservés
 _projet/COPYING      texte complet de la licence GNU GPL v3
@@ -41,14 +41,14 @@ Le mode « téléphone comme tablette » ne marche que sur le site en ligne (htt
    Raccourci : `sh _projet/tools/mettre-en-ligne.sh` fait tout (préparation + envoi sur Netlify) en une commande.
 3. Mets en ligne **`dist/`** (pas le dossier de travail). Tu gardes le dossier de travail lisible chez toi.
 
-Important : rien ne peut empêcher qu'un site soit copié, car le navigateur reçoit tout. Le brouillage décourage la copie rapide et la mention de droits te permet de prouver que c'est à toi. Ne publie jamais `_projet/` (le script de fabrication de polices).
+Important : rien ne peut empêcher qu'un site soit copié, car le navigateur reçoit tout. Le brouillage décourage la copie rapide et la mention de droits te permet de prouver que c'est à toi. Ne publie jamais `_projet/` (outils, tests, notes) : `publier.sh` n'en copie que la licence.
 
 ## Fabriquer la police
 
 1. Dans le site, section **Police** : donnez un nom, réglez les espacements, cochez les graisses, cliquez **Exporter**, puis **Télécharger les polices (.zip)**. Le navigateur fabrique un `.otf` et un `.ttf` par graisse (comptez une vingtaine de secondes pour 5 graisses). Double-cliquez un `.otf` pour l'installer.
 2. Usage avancé (facultatif) : télécharger le projet `.json`, puis `pip install -r _projet/tools/requirements.txt` et `python _projet/tools/build_font.py ma-police-projet.json`. Pour inscrire ton nom et une licence : `--auteur "Ton Nom" --licence "SIL Open Font License 1.1" --licence-url "https://openfontlicense.org"`. Le dossier `polices/` contient alors les fichiers et un `.zip`.
 
-Ce que le script gère : le nom de la police (chaque graisse s'ajoute au nom), les graisses (une épaisseur de trait chacune), l'approche générale et l'espace entre les mots, l'alternance automatique des trois variantes, les capitales accentuées composées à partir de vos accents, et les minuscules qui reprennent les capitales.
+Ce que le script gère : le nom de la police (chaque graisse s'ajoute au nom), les graisses (une épaisseur de trait chacune), l'approche générale et l'espace entre les mots, l'alternance automatique des variantes, les lettres accentuées composées à partir de vos accents, et les minuscules non dessinées qui reprennent les capitales.
 
 ## Modifier
 
