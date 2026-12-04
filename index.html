@@ -4,12 +4,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FondFont — dessinez votre propre police</title>
-<meta name="description" content="FondFont : un atelier gratuit pour dessiner ses lettres à la main et fabriquer sa propre police (.otf, .ttf) à installer. Tout se passe dans votre navigateur.">
+<title>FondFont — draw your own font</title>
+<meta name="description" content="FondFont: a free workshop to draw your letters by hand and make your own font (.otf, .ttf) to install. Everything happens in your browser. · Dessinez votre propre police d'écriture, gratuitement.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FondFont">
-<meta property="og:title" content="FondFont — dessinez votre propre police">
-<meta property="og:description" content="Un atelier gratuit : dessinez vos lettres, repartez avec une vraie police à installer. Un projet Studio Routine.">
+<meta property="og:title" content="FondFont — draw your own font">
+<meta property="og:description" content="A free workshop: draw your letters, leave with a real font to install. A Studio Routine project. · Dessinez votre propre police, gratuitement.">
 <meta property="og:url" content="https://fondfont.studioroutinestudio.com/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -36,7 +36,7 @@
     </div>
     <div class="tools">
       <button class="btn sq s" id="sndbtn" aria-pressed="false" aria-label="Sons"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16 9v6"/><path class="w" d="M19 6v12"/></svg></button>
-      <div class="seg" role="group" aria-label="Langue">
+      <div class="seg" role="group" data-i18n-aria="langl">
         <button class="btn s" id="langFr" style="min-width:48px;padding:0 10px">FR</button>
         <button class="btn s" id="langEn" style="min-width:48px;padding:0 10px">EN</button>
       </div>
@@ -154,7 +154,7 @@
 
   </div>
   <footer class="credit"><a id="donlink" class="btn s" href="#" target="_blank" rel="noopener" hidden><span data-i18n="don"></span></a><a href="https://studioroutinestudio.com" target="_blank" rel="noopener"><span data-i18n="credit"></span></a><a href="https://instagram.com/studioroutinestudio" target="_blank" rel="noopener"><span data-i18n="insta"></span></a><a id="offlinelink" href="fondfont-offline.zip" download><span data-i18n="offline"></span></a></footer>
-  <nav class="steps" id="steps" aria-label="Étapes">
+  <nav class="steps" id="steps" data-i18n-aria="stepsl">
     <button type="button" class="btn" data-step="1"><span data-i18n="st1"></span></button>
     <button type="button" class="btn" data-step="2"><span data-i18n="st2"></span></button>
     <button type="button" class="btn" data-step="3"><span data-i18n="st3"></span></button>
@@ -165,7 +165,7 @@
 <!-- Fenêtre : aperçu du texte -->
 <div class="ov" id="dlgPreview" hidden>
   <div class="win" role="dialog" aria-modal="true" aria-labelledby="ptitle">
-    <div class="wt"><h2 class="sc" id="ptitle" data-i18n="ptitle"></h2><button data-close aria-label="Fermer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="wt"><h2 class="sc" id="ptitle" data-i18n="ptitle"></h2><button data-close data-i18n-aria="close"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="wtool">
       <label><span data-i18n="plabel"></span><input class="field" id="ptext" type="text" style="font-size:20px;min-height:38px"></label>
       <div style="display:flex;align-items:center;gap:10px"><span data-i18n="pweight"></span><div class="seg" id="pseg"></div></div>
@@ -180,7 +180,7 @@
 <!-- Fenêtre : aide -->
 <div class="ov" id="dlgHelp" hidden>
   <div class="win" role="dialog" aria-modal="true" aria-labelledby="htitle" style="height:min(680px,100%)">
-    <div class="wt"><h2 class="sc" id="htitle" data-i18n="htitle"></h2><button data-close aria-label="Fermer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="wt"><h2 class="sc" id="htitle" data-i18n="htitle"></h2><button data-close data-i18n-aria="close"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="help"><select class="field topicsel" id="topicSel"></select><nav class="topics" id="topics"></nav><div class="hcontent" id="hcontent" tabindex="0"></div></div>
     <div class="wstat"><div id="hst"></div><button class="btn s" id="introAgain"><span data-i18n="intro_again"></span></button></div>
   </div>
@@ -189,7 +189,7 @@
 <!-- Fenêtre : exporter la police -->
 <div class="ov" id="dlgExport" hidden>
   <div class="win small" role="dialog" aria-modal="true" aria-labelledby="etitle">
-    <div class="wt"><h2 class="sc" id="etitle" data-i18n="etitle"></h2><button data-close aria-label="Fermer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="wt"><h2 class="sc" id="etitle" data-i18n="etitle"></h2><button data-close data-i18n-aria="close"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="dlg-body">
       <p class="it" data-i18n="e_intro"></p>
       <p><b data-i18n="e_weights"></b> : <span id="eweights"></span></p>

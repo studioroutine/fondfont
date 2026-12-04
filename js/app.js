@@ -830,7 +830,7 @@ function renderHelp(i){
 
 /* ---------- langue, sons ---------- */
 function applyLang(){
-  document.documentElement.lang=settings.lang;
+  document.documentElement.lang=settings.lang;document.title=L('doctitle');
   Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'),function(el){el.textContent=L(el.getAttribute('data-i18n'))});
   Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-ph]'),function(el){el.placeholder=L(el.getAttribute('data-i18n-ph'))});
   Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-aria]'),function(el){el.setAttribute('aria-label',L(el.getAttribute('data-i18n-aria')))});
